@@ -81,19 +81,19 @@ Add your screenshots in the `images/` folder using these names to display them a
 
 | Metric | Baseline Model | Improved Model |
 |---|---:|---:|
-| Training Accuracy | 0.8033 | 0.5524 |
-| Validation Accuracy | 0.7479 | 0.5791 |
-| Precision | 0.7827 | 0.6288 |
-| Recall | 0.7516 | 0.5805 |
-| F1-score | 0.7513 | 0.5749 |
-| AUC Score | 0.9455 | 0.8632 |
+| Training Accuracy | 1.0000 | 0.4159 |
+| Validation Accuracy | 0.8531 | 0.4370 |
+| Precision | 0.8557 | 0.5797 |
+| Recall | 0.8568 | 0.4327 |
+| F1-score | 0.8530 | 0.4385 |
+| AUC Score | 0.9865 | 0.8707 |
 
 ### Simple Interpretation
 
-1. In this run, the baseline model performed better than the improved model across all listed metrics.
-2. The improved model still learned useful class boundaries, but overall performance dropped compared to baseline.
-3. This can happen when regularization and augmentation are strong, making training harder in the current setup.
-4. The result is still valid for analysis because it clearly shows that not every enhancement automatically improves performance.
+1. In this run, the baseline model achieved higher overall metrics (85.31% validation accuracy) but suffered from severe overfitting (1.0000 training accuracy).
+2. The improved model applied strong regularization (dropout + data augmentation), which successfully closed the gap between training and validation accuracy (41.59% vs 43.70%), effectively eliminating overfitting.
+3. However, the overall performance dropped significantly to 43.70%. This indicates that the regularization was too aggressive, causing the model to underfit, or the model architecture is not deep enough to learn from the heavily augmented data.
+4. The result is still highly valid for analysis because it practically demonstrates the trade-off between variance (overfitting) and bias (underfitting).
 
 ## Activity 3 Part 5 Analysis (Visualization of Improvement)
 
@@ -129,7 +129,7 @@ The figure below shows training vs validation accuracy and training vs validatio
 
 9. The results were mixed; although training control improved, final metrics such as validation accuracy, precision, recall, F1-score, and AUC were lower than the baseline in this experiment.
 10. No individual enhancement resulted in a clear overall improvement in this experiment. Early stopping contributed most to training control by preventing further degradation when validation performance plateaued.
-11. The train-validation gap decreased in absolute terms. The baseline gap was approximately 5.54% (0.8033 versus 0.7479), while the improved model exhibited a gap of about 2.67% in the opposite direction (0.5524 versus 0.5791), indicating reduced overfitting but potential underfitting.
+11. The train-validation gap decreased significantly. The baseline gap was approximately 14.69% (1.0000 versus 0.8531), while the improved model exhibited a minimal gap of about -2.11% (0.4159 versus 0.4370), indicating that the strong regularization effectively eliminated overfitting but caused severe underfitting.
 
 ### D. Explainability (Grad-CAM Integration)
 
