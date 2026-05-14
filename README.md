@@ -1,6 +1,6 @@
 # Damalerio-Nikko_LW4_Improving_CNN_Performance_Using_Regularization
 
-[Google Colab Link](https://colab.research.google.com/drive/1l92FVc7iV-gZBS_MiV9P0gbrVUUaPvj-?usp=sharing)
+Google Colab Link - [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/13DRMnEZLwNTpMM5MLHwjeZO-x8foRBjG?usp=sharing)
 
 ## Activity 2 Part 7 Analysis (Grad-CAM Interpretation)
 
